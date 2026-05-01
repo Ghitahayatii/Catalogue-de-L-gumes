@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Catalogue de Légumes - Accueil{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Catalogue de Légumes</h1>
+
+<!-- Filtres et tri -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="get" action="{{ url_for('index') }}" class="d-flex">
+            <div class="me-2">
+                <label for="categorie" class="form-label">Catégorie :</label>
+                <select name="categorie" id="categorie" class="form-select" onchange="this.form.submit()">
+                    <option value="toutes" {% if categorie_selected == 'toutes' %}selected{% endif %}>Toutes les catégories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat._id }}" {% if categorie_selected == cat._id|string %}selected{% endif %}>
+                        {{ cat.nom }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <input type="hidden" name="tri" value="{{ tri }}">
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form method="get" action="{{ url_for('index') }}" class="d-flex justify-content-end">
+            <div>
+                <label for="tri" class="form-label">Trier par nom :</label>
+                <select name="tri" id="tri" class="form-select" onchange="this.form.submit()">
+                    <option value="asc" {% if tri == 'asc' %}selected{% endif %}>A-Z</option>
+                    <option value="desc" {% if tri == 'desc' %}selected{% endif %}>Z-A</option>
+                </select>
+            </div>
+            <input type="hidden" name="categorie" value="{{ categorie_selected }}">
+        </form>
+    </div>
+</div>
+
+<!-- Liste des légumes -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for legume in legumes %}
+    <div class="col">
+        <div class="card h-100">
+            <img src="{{ legume.image }}" class="card-img-top" alt="{{ legume.nom }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ legume.nom }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ legume.categorie.nom }}</h6>
+                <p class="card-text">{{ legume.description }}</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item">Prix: {{ legume.prix }} €/kg</li>
+                    <li class="list-group-item">Saison: {{ legume.saison }}</li>
+                    <li class="list-group-item">
+                        {% if legume.disponible %}
+                        <span class="badge bg-success">Disponible</span>
+                        {% else %}
+                        <span class="badge bg-danger">Indisponible</span>
+                        {% endif %}
+                    </li>
+                </ul>
+                {% if legume.producteur %}
+                <p class="card-text"><small class="text-muted">Producteur: {{ legume.producteur.nom }}</small></p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Ajouté le {{ legume.date_ajout.strftime('%d/%m/%Y') }}</small>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">Aucun légume trouvé</div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un légume{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Ajouter un nouveau légume</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" action="{{ url_for('ajouter_legume') }}">
+                    <!-- Nom du légume -->
+                    <div class="mb-3">
+                        <label for="nom" class="form-label">Nom du légume *</label>
+                        <input type="text" class="form-control" id="nom" name="nom" required>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description *</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                    </div>
+                    
+                    <!-- Catégorie -->
+                    <div class="mb-3">
+                        <label for="categorie" class="form-label">Catégorie *</label>
+                        <select class="form-select" id="categorie" name="categorie" required>
+                            <option value="" selected disabled>Choisir une catégorie</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat._id }}">{{ cat.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <!-- Prix -->
+                    <div class="mb-3">
+                        <label for="prix" class="form-label">Prix (€/kg) *</label>
+                        <input type="number" class="form-control" id="prix" name="prix" step="0.01" min="0" required>
+                    </div>
+                    
+                    <!-- Saison -->
+                    <div class="mb-3">
+                        <label for="saison" class="form-label">Saison *</label>
+                        <select class="form-select" id="saison" name="saison" required>
+                            <option value="Printemps">Printemps</option>
+                            <option value="Été">Été</option>
+                            <option value="Automne">Automne</option>
+                            <option value="Hiver">Hiver</option>
+                            <option value="Printemps-Été">Printemps-Été</option>
+                            <option value="Automne-Hiver">Automne-Hiver</option>
+                            <option value="Toute l'année">Toute l'année</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Stock -->
+                    <div class="mb-3">
+                        <label for="stock" class="form-label">Stock disponible (kg) *</label>
+                        <input type="number" class="form-control" id="stock" name="stock" min="0" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Ajouter le légume</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="card-title mb-0">Informations</h5>
+            </div>
+            <div class="card-body">
+                <p>Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+                <p>L'image par défaut sera utilisée si vous n'en fournissez pas.</p>
+                <p>Le légume sera automatiquement marqué comme disponible si le stock est supérieur à 0.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

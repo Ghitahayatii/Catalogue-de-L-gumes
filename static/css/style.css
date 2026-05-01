@@ -1,0 +1,68 @@
+/* Styles personnalisés pour l'application de catalogue de légumes */
+
+/* Couleurs et styles généraux */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Style des cartes de légumes */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+    background-color: #e9ecef;
+}
+
+.card-title {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+/* Styles des titres */
+h1, h2, h3 {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* Style du formulaire */
+.form-control:focus, .form-select:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
+}
+
+.btn-success {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+}
+
+.btn-success:hover {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}
+
+/* Badge personnalisé */
+.badge.bg-success {
+    background-color: #43a047 !important;
+}
+
+.badge.bg-danger {
+    background-color: #e53935 !important;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #e0e0e0;
+}
